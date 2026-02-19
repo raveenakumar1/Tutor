@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adaptive Learning & Data Tracking System</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header>
+    <h1>Student Tracking System</h1>
+    <p></p>
+  </header>
+
+  <section class="stats">
+    <div class="card">
+      <h3>Total Students</h3>
+      <p>$total_students</p>
+    </div>
+    <div class="card">
+      <h3>Total Records</h3>
+      <p>$total_records</p>
+    </div>
+    <div class="card">
+      <h3>Average Score</h3>
+      <p>$avg_score</p>
+    </div>
+  </section>
+
+  <section class="grid">
+    <div class="panel">
+      <h2>Add Student</h2>
+      <form method="post" action="/add_student">
+        <label>
+          Student Name
+          <input type="text" name="name" required />
+        </label>
+        <button type="submit">Add Student</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Remove Student</h2>
+      <form method="post" action="/remove_student">
+        <label>
+          Student
+          <select name="student_id" required>
+            $students_options
+          </select>
+        </label>
+        <button type="submit">Remove Student</button>
+      </form>
+    </div>
+
+    <div class="panel">
+      <h2>Add Performance Record</h2>
+      <form method="post" action="/add_record">
+        <label>
+          Student
+          <select name="student_id" required>
+            $students_options
+          </select>
+        </label>
+        <label>
+          Score (0–100)
+          <input type="number" name="score" min="0" max="100" step="0.1" required />
+        </label>
+        <label>
+          Difficulty (1–5)
+          <input type="number" name="difficulty" min="1" max="5" required />
+        </label>
+        <button type="submit">Add Record</button>
+      </form>
+    </div>
+  </section>
+
+  <section class="panel">
+    <h2>Trend Analysis</h2>
+    <p class="trend">$trend_summary</p>
+  </section>
+
+  <section class="panel">
+    <h2>Student Performance Summary</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Student</th>
+          <th>Avg Score</th>
+          <th>Last Activity</th>
+        </tr>
+      </thead>
+      <tbody>
+        $students_table
+      </tbody>
+    </table>
+  </section>
+
+  <section class="panel">
+    <h2>Recent Records</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Timestamp</th>
+          <th>Student</th>
+          <th>Score</th>
+          <th>Difficulty</th>
+        </tr>
+      </thead>
+      <tbody>
+        $records_table
+      </tbody>
+    </table>
+  </section>
+
+  <footer>
+    <p>Automated scheduling and reporting ready for expansion.</p>
+  </footer>
+</body>
+</html>
